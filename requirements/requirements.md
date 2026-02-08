@@ -40,6 +40,8 @@ Covers:
 - goal~pdf-split~1
 - goal~readability~1
 
+Needs: impl
+
 ## PDF 정보 입력
 
 `req~pdf-info-user-input~1`
@@ -51,6 +53,7 @@ Rationale: 해당 정보를 LLM에 제공함으로써 번역의 정확성을 높
 Covers:
 - goal~preserve-content~1
 
+Needs: impl
 
 ## LLM에 주어지는 정보
 
@@ -67,6 +70,8 @@ Covers:
 Depends: 
 - req~pdf-info-user-input~1
 
+Needs: impl
+
 ### 페이지 단위 번역
 `req~page-translation~1`
 
@@ -76,15 +81,17 @@ Covers:
 - goal~pdf-split~1
 - goal~preserve-content~1
 
+Needs: impl
 
 ### 이전 페이지 정보
 `req~previous-page-info~1`
 
-만약 pdf의 N번째 페이지와 N+1 번째 페이지 둘 다에 걸쳐 있는 하나의 문장이 존재한다면, 시스템은 N번째 페이지에서의 해당 문장 내용을, N+1 번째 페이지를 번역할 때 LLM에 함께 제공한다.
+만약 pdf의 N번째 페이지와 N+1 번째 페이지 둘 다에 걸쳐 있는 하나의 문장이 존재한다면, 시스템은 N번째 페이지에서의 해당 문장 내용을, N+1 번째 페이지를 번역할 때 LLM에 함께 제공한다. 이를 previous_page_info 라고 하자.
 
 Covers:
 - goal~preserve-content~1
 
+Needs: impl
 
 ## LLM 응답
 
@@ -98,17 +105,19 @@ Covers:
 Covers:
 - goal~readability~1
 
+Needs: impl
 
 ### 다음 페이지 정보
 `req~next-page-info~1`
 
-만약 pdf의 N번째 페이지와 N+1 번째 페이지 둘 다에 걸쳐 있는 하나의 문장이 존재한다면, 해당 문장은 N번째 페이지의 번역 결과에 포함되지 않는다. 해당 문장 중 N번째 페이지에 해당하는 부분은 번역되지 않은 원문 그대로 텍스트 형식으로 응답된다. 
+만약 pdf의 N번째 페이지와 N+1 번째 페이지 둘 다에 걸쳐 있는 하나의 문장이 존재한다면, 해당 문장은 N번째 페이지의 번역 결과에 포함되지 않는다. 해당 문장 중 N번째 페이지에 해당하는 부분은 번역되지 않은 원문 그대로 텍스트 형식으로 응답된다. 이 정보를 next_page_info 라고 하자.
 
-Rationale: 해당 응답 결과는 N+1 번째 페이지를 번역할 때 LLM에 제공되어, 문장의 연속성을 유지하는 데 사용된다.
+Rationale: 해당 응답 결과는 N+1 번째 페이지를 번역할 때 previous_page_info로 LLM에 제공되어, 문장의 연속성을 유지하는 데 사용된다.
 
 Covers:
 - goal~preserve-content~1
 
+Needs: impl
 
 ## 번역 결과 병합
 `req~translation-result-merging~1`
@@ -117,3 +126,5 @@ Covers:
 
 Covers:
 - goal~readability~1
+
+Needs: impl
