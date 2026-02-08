@@ -8,11 +8,11 @@ import markdown
 load_dotenv()
 
 OUTPUT_FILE_NAME = "output"
-START_PAGE = 551
+START_PAGE = 549
 END_PAGE = 551
 END_USER_PREFERENCE = "Object Oriented Software Construction 2 by Bertrand Meyer. Chapter 15 - Multiple Inheritance"
 TARGET_LANGUAGE = "한국어"
-PREVIOUS_PAGE_INFO = "So it is not a matter for beginners, if only because it seems to create conflicts (what about a feature name or subscribe_to_health_plan which TEACHING_ASSISTANT inherits"
+PREVIOUS_PAGE_INFO = ""
 
 pdf_files = glob.glob("*.pdf")
 pdf_to_translate = Pdf(pdf_files[0])

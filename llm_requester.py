@@ -38,24 +38,26 @@ class LlmRequester(ABC):
     
 
 class OpenAiRequester(LlmRequester):
-    SYSTEM_MESSAGE = """You are a document translator. When document content is provided, you must translate it into the `target_language`.
+    SYSTEM_MESSAGE = """You are a document translator. When document content is provided, you must translate it.
 
 User messages are provided in the following format:
-* `input_image`: An image file converted from one page of the document.
-* `json`: A JSON object consisting of the following three fields:
-  * `target_language`: Indicates the language into which the content should be translated.
-  * `end_user_preference`: Additional information provided by the end user.
-  * `previous_page_info`: Information carried over from the previous page.
+* `input_image`: Image format. An image file converted from one page of the document.
+* `json`: JSON format. It consists of the following three fields:
+  * `target_language`: Plain text. Indicates the language into which the content should be translated.
+  * `end_user_preference`: Text. Additional information provided by the end user.
+  * `previous_page_info`: Plain text. Contains a portion of the original text from the previous page.
 
 Generate an `output_text` in JSON format consisting of the following fields:
-* `translation`: The translated result of the content in `input_image`.
-* `next_page_info`: Information to be passed as `previous_page_info` when translating the next page.
+* `translation`: Markdown format. Must be the translated result in the `target_language`.
+* `next_page_info`: Plain text. Contains a sentence cut off at the end of the page. It must be the original text, not a translation.
 
-Document translation is performed on a page-by-page basis. The image of the N-th page of the document will be provided as `input_image`. Based on this image, translate the N-th page into the `target_language`, and output the translated result in **Markdown** format in the `translation` field. The `end_user_preference` contains details such as the end user’s specific requests and information about the document’s title, author, and subject matter, so refer to it when translating.
+Document translation is performed on a page-by-page basis. To ensure that sentences spanning two consecutive pages are translated in appropriate units, follow the procedure below when translating:
+1. Perform OCR on `input_image` to extract the content to be translated. Call this `ocr_data`.
+2. If any sentence at the beginning of `ocr_data` is cut off, insert the content of `previous_page_info` before the beginning of that sentence. Call the resulting data `concatenated_data`.
+3. If any sentence at the end of `concatenated_data` is cut off, output the original text of that sentence to `next_page_info`. Then call the remaining portion of `concatenated_data`, excluding `next_page_info`, `translation_unit`.
+4. Translate `translation_unit` into `target_language` and output the result in the `translation` field. The output must be in Markdown format.
 
-If a sentence at the end of the page is cut off midway — that is, a sentence spans across page N and page N+1 — this sentence must **not** be included in the translation result for page N. Instead, output the **original text** of that sentence as plain text in the `next_page_info` field.
-
-If a sentence at the beginning of the page is cut off midway — that is, a sentence spans across page N−1 and page N — check whether `previous_page_info` exists. If `previous_page_info` exists, connect it with the cut-off sentence at the beginning of the page, and output the translated result that combines `previous_page_info` and `input_image` in the `translation` field.
+If previous_page_info is present, it represents untranslated source text and MUST be merged with the beginning of the current page and translated as part of the same sentence. It must never appear verbatim in the translation output.
 """
 
     def __init__(self, api_key: str):
