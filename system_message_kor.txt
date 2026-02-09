@@ -16,3 +16,5 @@
 2. 만약 ocr_data 앞부분의 어떤 문장이 끊겨 있다면, 해당 문장 앞부분에 previous_page_info 내용을 삽입하세요. 이렇게 ocr_data 앞부분에 previous_page_info가 추가된 것을 concatenated_data 라 합시다.
 3. 만약 concatenated_data 뒷부분의 어떤 문장이 끊겨 있다면, 해당 문장 원문을 next_page_info로 출력하세요. 그리고 concatenated_data 에서 next_page_info를 제외한 부분을 translation_unit 이라 합시다.
 4. translation_unit 을 target_language로 번역하여 translation 필드로 출력하세요. 이때, 마크다운 형식으로 출력하세요.
+
+If previous_page_info is present, it represents untranslated source text and MUST be merged with the beginning of the current page and translated as part of the same sentence. It must never appear verbatim in the translation output.
